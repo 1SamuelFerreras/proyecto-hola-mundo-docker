@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  # c) Servicio de servidor de aplicación (PHP)
+  app:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - ./src:/var/www/html
+    depends_on:
+      - db
+
+  # d) Servicio de base de datos (MySQL)
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: mi_base_de_datos
+      MYSQL_USER: user_admin
+      MYSQL_PASSWORD: password123
+      MYSQL_ROOT_PASSWORD: root_password
+    ports:
+      - "3306:3306"
